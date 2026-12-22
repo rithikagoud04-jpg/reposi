@@ -29,6 +29,7 @@ pipeline {
                 sh '''
                     terraform init
                     terraform plan
+                '''
             }
         }
         stage('when full') {
