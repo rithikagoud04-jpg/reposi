@@ -13,12 +13,19 @@ pipeline {
         booleanParam (name : 'Fail_on_purpose',defaultValue:false,description:'Fail the  build')
     }
     tools {
-        jdk 'jdk-27'
+        jdk 'jdk27'
     }
     stages {
         stage('Always run'){
             steps{
                 echo "Target is ${params.TARGET}, level is ${params.LEVEL}"
+            }
+        }
+        stage ('Terraform') {
+            steps {
+                sh '''
+                    terraform init
+                    terraform plan
             }
         }
         stage('when full') {
