@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'linux-lab' }
+    agent any
 
     parameters {
         string(name: 'OWNER', defaultValue: 'ritika', description: 'Lab owner name')
