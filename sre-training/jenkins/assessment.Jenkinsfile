@@ -23,7 +23,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withCredentials([string(credentialsId: 'user3-sonar', variable: 'SONAR_TOKEN')]) {
+                withCredentials([string(credentialsId: 'rithika-sonar-2026', variable: 'SONAR_TOKEN')]) {
                     sh '''
                         APP_DIR=$(find . -maxdepth 3 -name "requirements.txt" -printf "%h\\n" | head -n 1)
                         cd "${APP_DIR:-.}"
@@ -42,7 +42,7 @@ pipeline {
 
         stage('Quality Gate') {
             steps {
-                withCredentials([string(credentialsId: 'user3-sonar', variable: 'SONAR_TOKEN')]) {
+                withCredentials([string(credentialsId: 'rithika-sonar-2026', variable: 'SONAR_TOKEN')]) {
                     sh '''
                         sleep 5
                         QG_STATUS=$(curl -s -u "${SONAR_TOKEN}:" "${SONAR_URL}/api/qualitygates/project_status?projectKey=sre-lab-${OWNER}" | grep -o '"status":"[^"]*"' | head -n 1 | cut -d'"' -f4)
