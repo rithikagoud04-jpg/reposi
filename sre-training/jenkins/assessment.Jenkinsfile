@@ -1,4 +1,4 @@
-pipeline {
+﻿pipeline {
     agent { label 'linux-lab' }
 
     parameters {
@@ -10,8 +10,12 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                python3 -m pip install --upgrade pip pytest pytest-cov || true
-                pytest --cov=. --cov-report=xml:coverage.xml
+                APP_DIR=$(find . -maxdepth 3 -name "requirements.txt" -printf "%h\n" | head -n 1)
+                cd "${APP_DIR:-.}"
+                python3 -m venv .venv
+                . .venv/bin/activate
+                pip install -q -r requirements.txt pytest pytest-cov
+                python -m pytest --cov=. --cov-report=xml:coverage.xml
                 '''
             }
         }
@@ -19,6 +23,8 @@ pipeline {
         stage('Package') {
             steps {
                 sh '''
+                APP_DIR=$(find . -maxdepth 3 -name "requirements.txt" -printf "%h\n" | head -n 1)
+                cd "${APP_DIR:-.}"
                 PKG_NAME="sre-lab-${OWNER}-${BUILD_NUMBER}.tar.gz"
                 tar -czf "${PKG_NAME}" app.py requirements.txt Dockerfile
                 sha256sum "${PKG_NAME}" > "${PKG_NAME}.sha256"
